@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --bg-obsidian: #050505;
+  --text-bone: #edeae2;
+  --text-pewter: #8a857c;
+  --accent-gold: #c6a15b;
+  --hairline: rgba(237, 234, 226, 0.14);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-bone);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  background-color: var(--bg-obsidian);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Update display-monument for dramatic viewport-locked scale */
+.display-monument {
+  font-size: clamp(2.65rem, 5.6vw, 6.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+/* Interactive Stage Spotlight Variables */
+.stage-spotlight-surface {
+  --spot-x: 68%;
+  --spot-y: 46%;
+}
+
+.stage-beam {
+  background: radial-gradient(
+    540px circle at var(--spot-x) var(--spot-y),
+    rgba(237, 234, 226, 0.075),
+    rgba(198, 161, 91, 0.03) 38%,
+    transparent 72%
+  );
+}
+
+.watermark-spotlight-mask {
+  -webkit-mask-image: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    #000 15%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    #000 15%,
+    transparent 75%
+  );
+}
+
+.display-chapter {
+  font-size: clamp(2.25rem, 4.8vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.editorial-quote {
+  font-size: clamp(1.35rem, 2.3vw, 2.5rem);
+  line-height: 1.35;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
 }
